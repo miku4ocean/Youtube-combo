@@ -1,50 +1,71 @@
-/* ===== CSS Variables & Design Tokens ===== */
+/* ===== CSS Variables & Design Tokens - Nordic Silver White Theme ===== */
 :root {
-    --bg-primary: #0f0f23;
-    --bg-secondary: #1a1a2e;
-    --bg-tertiary: #25253a;
-    --bg-card: rgba(30, 30, 50, 0.8);
-    --bg-glass: rgba(255, 255, 255, 0.05);
-    --bg-glass-hover: rgba(255, 255, 255, 0.1);
-    --accent-primary: #ff6b6b;
-    --accent-secondary: #4ecdc4;
-    --accent-tertiary: #a855f7;
-    --accent-gradient: linear-gradient(135deg, #ff6b6b 0%, #a855f7 50%, #4ecdc4 100%);
-    --text-primary: #ffffff;
-    --text-secondary: rgba(255, 255, 255, 0.7);
-    --text-tertiary: rgba(255, 255, 255, 0.5);
-    --text-muted: rgba(255, 255, 255, 0.3);
-    --border-primary: rgba(255, 255, 255, 0.1);
-    --border-secondary: rgba(255, 255, 255, 0.05);
-    --border-accent: rgba(168, 85, 247, 0.3);
-    --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.3);
-    --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.4);
-    --shadow-lg: 0 8px 32px rgba(0, 0, 0, 0.5);
-    --shadow-glow: 0 0 20px rgba(168, 85, 247, 0.3);
+    /* Colors - Nordic Light Theme */
+    --bg-primary: #f8f9fa;
+    --bg-secondary: #ffffff;
+    --bg-tertiary: #e9ecef;
+    --bg-card: rgba(255, 255, 255, 0.9);
+    --bg-glass: rgba(0, 0, 0, 0.03);
+    --bg-glass-hover: rgba(0, 0, 0, 0.06);
+
+    /* Accent Colors - Soft Nordic */
+    --accent-primary: #495057;
+    --accent-secondary: #6c8ea0;
+    --accent-tertiary: #868e96;
+    --accent-highlight: #339af0;
+
+    /* Text Colors */
+    --text-primary: #212529;
+    --text-secondary: #495057;
+    --text-tertiary: #6c757d;
+    --text-muted: #adb5bd;
+
+    /* Border Colors */
+    --border-primary: rgba(0, 0, 0, 0.08);
+    --border-secondary: rgba(0, 0, 0, 0.04);
+    --border-accent: rgba(108, 142, 160, 0.3);
+
+    /* Shadows - Subtle */
+    --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.04);
+    --shadow-md: 0 2px 8px rgba(0, 0, 0, 0.06);
+    --shadow-lg: 0 4px 16px rgba(0, 0, 0, 0.08);
+    --shadow-glow: 0 0 0 3px rgba(108, 142, 160, 0.15);
+
+    /* Spacing */
     --spacing-xs: 4px;
     --spacing-sm: 8px;
     --spacing-md: 16px;
     --spacing-lg: 24px;
     --spacing-xl: 32px;
-    --radius-sm: 6px;
+
+    /* Border Radius - Softer */
+    --radius-sm: 8px;
     --radius-md: 12px;
     --radius-lg: 16px;
-    --radius-xl: 24px;
+    --radius-xl: 20px;
     --radius-full: 9999px;
+
+    /* Transitions */
     --transition-fast: 150ms ease;
     --transition-normal: 250ms ease;
+
+    /* Typography */
     --font-family: 'Inter', 'Noto Sans TC', -apple-system, BlinkMacSystemFont, sans-serif;
     --font-size-xs: 0.75rem;
     --font-size-sm: 0.875rem;
     --font-size-md: 1rem;
     --font-size-lg: 1.125rem;
     --font-size-xl: 1.25rem;
+
+    /* Z-index */
     --z-toolbar: 100;
     --z-overlay: 200;
     --z-modal: 300;
     --z-toast: 400;
-    --toolbar-height: 60px;
-    --grid-gap: 4px;
+
+    /* Layout */
+    --toolbar-height: 64px;
+    --grid-gap: 6px;
 }
 
 *,
@@ -68,24 +89,13 @@ body {
     line-height: 1.5;
 }
 
-body::before {
-    content: '';
-    position: fixed;
-    inset: 0;
-    background:
-        radial-gradient(ellipse at 20% 20%, rgba(168, 85, 247, 0.15) 0%, transparent 50%),
-        radial-gradient(ellipse at 80% 80%, rgba(78, 205, 196, 0.1) 0%, transparent 50%);
-    pointer-events: none;
-    z-index: -1;
-}
-
 .toolbar {
     position: fixed;
     top: 0;
     left: 0;
     right: 0;
     height: var(--toolbar-height);
-    background: rgba(15, 15, 35, 0.95);
+    background: rgba(255, 255, 255, 0.95);
     backdrop-filter: blur(20px);
     border-bottom: 1px solid var(--border-primary);
     display: flex;
@@ -94,6 +104,7 @@ body::before {
     padding: 0 var(--spacing-lg);
     z-index: var(--z-toolbar);
     transition: transform var(--transition-normal);
+    box-shadow: var(--shadow-sm);
 }
 
 .toolbar.hidden {
@@ -128,11 +139,8 @@ body::before {
 .logo-text {
     font-size: var(--font-size-lg);
     font-weight: 600;
-    background: var(--accent-gradient);
-    -webkit-background-clip: text;
-    background-clip: text;
-    -webkit-text-fill-color: transparent;
-    color: transparent;
+    color: var(--text-primary);
+    letter-spacing: -0.02em;
 }
 
 .status-indicator {
@@ -197,14 +205,14 @@ body::before {
 }
 
 .toolbar-btn.primary {
-    background: var(--accent-gradient);
+    background: var(--accent-primary);
     border-color: transparent;
-    color: var(--text-primary);
+    color: #ffffff;
 }
 
 .toolbar-btn.primary:hover {
-    box-shadow: var(--shadow-glow);
-    transform: translateY(-1px);
+    background: #343a40;
+    box-shadow: var(--shadow-md);
 }
 
 .toolbar-btn.muted svg {
@@ -248,7 +256,7 @@ body::before {
 }
 
 .video-cell:hover::before {
-    border-color: var(--accent-tertiary);
+    border-color: var(--accent-secondary);
 }
 
 .video-cell iframe {
@@ -277,7 +285,7 @@ body::before {
 }
 
 .video-cell.empty:hover .empty-icon {
-    color: var(--accent-tertiary);
+    color: var(--accent-secondary);
 }
 
 .empty-text {
@@ -294,13 +302,15 @@ body::before {
     display: flex;
     align-items: center;
     justify-content: center;
-    background: rgba(0, 0, 0, 0.7);
+    background: rgba(255, 255, 255, 0.9);
     border-radius: var(--radius-sm);
     font-size: var(--font-size-xs);
     font-weight: 600;
+    color: var(--text-primary);
     z-index: 2;
     opacity: 0;
     transition: opacity var(--transition-fast);
+    box-shadow: var(--shadow-sm);
 }
 
 .video-cell:hover .video-number {
@@ -316,7 +326,7 @@ body::before {
     display: flex;
     align-items: center;
     justify-content: center;
-    background: rgba(0, 0, 0, 0.7);
+    background: rgba(255, 255, 255, 0.9);
     border: none;
     border-radius: var(--radius-sm);
     color: var(--text-primary);
@@ -324,6 +334,7 @@ body::before {
     z-index: 2;
     opacity: 0;
     transition: all var(--transition-fast);
+    box-shadow: var(--shadow-sm);
 }
 
 .expand-btn svg {
@@ -336,14 +347,15 @@ body::before {
 }
 
 .expand-btn:hover {
-    background: var(--accent-tertiary);
+    background: var(--accent-secondary);
+    color: #ffffff;
 }
 
 /* Settings Panel */
 .settings-overlay {
     position: fixed;
     inset: 0;
-    background: rgba(0, 0, 0, 0.7);
+    background: rgba(0, 0, 0, 0.3);
     backdrop-filter: blur(8px);
     z-index: var(--z-overlay);
     display: flex;
@@ -397,7 +409,7 @@ body::before {
 .settings-header h2 svg {
     width: 24px;
     height: 24px;
-    color: var(--accent-tertiary);
+    color: var(--accent-secondary);
 }
 
 .close-btn {
@@ -420,7 +432,7 @@ body::before {
 }
 
 .close-btn:hover {
-    background: rgba(255, 107, 107, 0.2);
+    background: var(--bg-tertiary);
     color: var(--accent-primary);
 }
 
@@ -462,7 +474,8 @@ body::before {
     display: flex;
     align-items: center;
     justify-content: center;
-    background: var(--accent-gradient);
+    background: var(--accent-secondary);
+    color: #ffffff;
     border-radius: var(--radius-sm);
     font-size: var(--font-size-xs);
     font-weight: 600;
@@ -493,8 +506,8 @@ body::before {
 
 .video-input:focus {
     outline: none;
-    border-color: var(--accent-tertiary);
-    box-shadow: 0 0 0 3px rgba(168, 85, 247, 0.1);
+    border-color: var(--accent-secondary);
+    box-shadow: 0 0 0 3px rgba(108, 142, 160, 0.15);
 }
 
 .input-icon {
@@ -526,7 +539,7 @@ body::before {
 }
 
 .clear-input-btn:hover {
-    background: rgba(255, 107, 107, 0.2);
+    background: var(--bg-tertiary);
     color: var(--accent-primary);
 }
 
@@ -569,14 +582,14 @@ body::before {
 
 .action-btn.primary {
     flex: 1;
-    background: var(--accent-gradient);
+    background: var(--accent-primary);
     border: none;
-    color: var(--text-primary);
+    color: #ffffff;
 }
 
 .action-btn.primary:hover {
-    box-shadow: var(--shadow-glow);
-    transform: translateY(-1px);
+    background: #343a40;
+    box-shadow: var(--shadow-md);
 }
 
 .settings-footer {
@@ -628,12 +641,13 @@ body::before {
     display: flex;
     align-items: center;
     justify-content: center;
-    background: rgba(255, 255, 255, 0.1);
-    border: 1px solid rgba(255, 255, 255, 0.2);
+    background: rgba(255, 255, 255, 0.9);
+    border: 1px solid rgba(255, 255, 255, 0.3);
     border-radius: 50%;
     color: var(--text-primary);
     cursor: pointer;
     z-index: 1;
+    transition: all var(--transition-fast);
 }
 
 .expanded-close svg {
@@ -642,7 +656,8 @@ body::before {
 }
 
 .expanded-close:hover {
-    background: var(--accent-primary);
+    background: var(--accent-secondary);
+    color: #ffffff;
 }
 
 .expanded-video {
@@ -705,12 +720,12 @@ body::before {
 }
 
 .toast.info {
-    border-color: var(--accent-tertiary);
+    border-color: var(--accent-secondary);
 }
 
 .toast.info::before {
     content: 'ℹ';
-    color: var(--accent-tertiary);
+    color: var(--accent-secondary);
     font-weight: bold;
 }
 
