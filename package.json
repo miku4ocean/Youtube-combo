@@ -1,0 +1,12 @@
+{
+  "name": "youtube-combo",
+  "version": "1.0.0",
+  "description": "6 視窗 YouTube 同步播放器（純靜態網頁，零執行期依賴；@playwright/test 僅供 tests/ 驗收使用）",
+  "private": true,
+  "scripts": {
+    "test": "playwright test"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.62.0"
+  }
+}
