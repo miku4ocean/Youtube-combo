@@ -1,0 +1,62 @@
+%% YouTube Combo — 架構圖（Mermaid）
+%% 本工具無後端／無伺服器／無資料庫。純靜態網頁，五層皆為前端範圍內的邏輯分層。
+flowchart TB
+
+    subgraph L1["① 使用者 / 瀏覽器 UI 層"]
+        A1["index.html<br/>頂部工具列（靜音／全螢幕／設定）"]
+        A2["6 格影片網格（video-grid）"]
+        A3["設定面板 Overlay<br/>（settings-overlay，輸入 6 組網址）"]
+        A4["放大檢視 Overlay<br/>（expanded-overlay，單片全幅播放）"]
+        A5["Toast 通知元件"]
+    end
+
+    subgraph L2["② 應用邏輯層（app.js／YouTubeCombo class）"]
+        B1["extractVideoId()<br/>解析 4 種 YouTube 網址格式 + 純 ID"]
+        B2["renderVideoGrid() / renderVideoInputs()<br/>依狀態重繪 UI"]
+        B3["applySettings() / clearAllUrls()<br/>shareSettings()"]
+        B4["handleKeydown()<br/>快捷鍵 F／M／ESC"]
+    end
+
+    subgraph L3["③ 瀏覽器 API 層"]
+        C1["Fullscreen API<br/>requestFullscreen / exitFullscreen"]
+        C2["Clipboard API<br/>navigator.clipboard.writeText"]
+        C3["URLSearchParams<br/>讀取 ?videos= 參數"]
+    end
+
+    subgraph L4["④ 本機持久化"]
+        D1["localStorage<br/>key: youtubeComboUrls"]
+    end
+
+    subgraph L5["⑤ 外部依賴（第三方服務，未受控）"]
+        E1["YouTube iframe embed<br/>youtube.com/embed/{videoId}"]
+        E2["Google Fonts CDN<br/>Inter + Noto Sans TC"]
+    end
+
+    A1 --> B4
+    A2 --> B2
+    A3 --> B1
+    A3 --> B3
+    A4 --> B2
+
+    B1 --> B2
+    B2 --> E1
+    B3 -->|"儲存"| D1
+    B3 -->|"複製分享連結"| C2
+    B4 --> C1
+
+    C3 -->|"頁面載入時解析 ?videos="| KEY
+    D1 -->|"下次開啟自動載入"| B2
+
+    %% ── Keystone：URL 即狀態，零後端可分享 ──
+    KEY["🔑 KEYSTONE：URL 即狀態<br/>shareSettings() 把 6 組 videoId 編碼進<br/>?videos=id1,id2,... 查詢參數；checkUrlParams()<br/>於載入時解碼並寫回 localStorage。<br/>不需帳號、不需資料庫，靠 URL 字串本身<br/>就能把整組播放組合分享給任何人。"]
+    B3 -->|"編碼狀態"| KEY
+    KEY -->|"貼上分享連結 → 解碼還原"| C3
+
+    classDef layer fill:#FBFAF7,stroke:#E7E3DA,color:#181B20;
+    classDef node fill:#FFFFFF,stroke:#E7E3DA,color:#181B20;
+    classDef keystone fill:#EAEEF7,stroke:#2E4B8F,stroke-width:2px,color:#181B20;
+    classDef unconfirmed fill:#FBFAF7,stroke:#B8860B,stroke-dasharray: 4 3,color:#6B7178;
+
+    class L1,L2,L3,L4,L5 layer;
+    class A1,A2,A3,A4,A5,B1,B2,B3,B4,C1,C2,C3,D1,E1,E2 node;
+    class KEY keystone;

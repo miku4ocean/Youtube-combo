@@ -1,0 +1,204 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1340" font-family="ui-sans-serif,system-ui,'Segoe UI',Roboto,'Noto Sans TC',sans-serif">
+  <defs>
+    <style>
+      .paper { fill:#FBFAF7; }
+      .card  { fill:#FFFFFF; stroke:#E7E3DA; stroke-width:1; }
+      .layerbox { fill:#FBFAF7; stroke:#E7E3DA; stroke-width:1; rx:10; }
+      .keybox   { fill:#EAEEF7; stroke:#2E4B8F; stroke-width:2; rx:10; }
+      .tag   { font-family:ui-monospace,'SF Mono','Cascadia Code',Menlo,monospace; font-size:11px; letter-spacing:1.2px; fill:#6B7178; }
+      .tagaccent { font-family:ui-monospace,'SF Mono','Cascadia Code',Menlo,monospace; font-size:11px; letter-spacing:1.2px; fill:#2E4B8F; }
+      .h3    { font-family:"Iowan Old Style",Georgia,'Times New Roman',serif; font-size:18px; fill:#181B20; }
+      .h3accent { font-family:"Iowan Old Style",Georgia,'Times New Roman',serif; font-size:19px; fill:#2E4B8F; }
+      .node-title { font-family:ui-monospace,'SF Mono','Cascadia Code',Menlo,monospace; font-size:12px; fill:#2E4B8F; }
+      .node-desc  { font-size:11.5px; fill:#6B7178; }
+      .body-text  { font-size:12.5px; fill:#181B20; }
+      .arrow { stroke:#6B7178; stroke-width:1.4; fill:none; }
+      .arrowhead { fill:#6B7178; }
+      .wordmark { font-family:"Iowan Old Style",Georgia,'Times New Roman',serif; font-size:26px; fill:#181B20; }
+      .dot { fill:#2E4B8F; }
+      .subtitle { font-family:ui-monospace,'SF Mono','Cascadia Code',Menlo,monospace; font-size:11px; letter-spacing:1.2px; fill:#6B7178; }
+      .flowstep { fill:#FFFFFF; stroke:#2E4B8F; stroke-width:1; rx:6; }
+      .flowtext { font-family:ui-monospace,'SF Mono','Cascadia Code',Menlo,monospace; font-size:10.5px; fill:#2E4B8F; }
+    </style>
+  </defs>
+
+  <rect x="0" y="0" width="1000" height="1340" class="paper"/>
+
+  <!-- Header -->
+  <line x1="40" y1="78" x2="960" y2="78" stroke="#E7E3DA" stroke-width="1"/>
+  <text x="40" y="46" class="wordmark">Youtube-combo<tspan class="dot">.</tspan></text>
+  <text x="40" y="66" class="subtitle">SYSTEM ARCHITECTURE — 五層靜態網頁架構</text>
+  <text x="960" y="46" text-anchor="end" class="node-desc">本工具無後端／無資料庫／無 Worker（已確認）</text>
+  <text x="960" y="62" text-anchor="end" class="node-desc">依 index.html / app.js / styles.css 實讀整理</text>
+
+  <!-- Layer 1 -->
+  <rect x="40" y="100" width="920" height="150" class="layerbox" rx="10"/>
+  <rect x="56" y="90" width="130" height="18" class="paper" stroke="#E7E3DA"/>
+  <text x="62" y="103" class="tag">LAYER 1 · UI</text>
+  <text x="62" y="132" class="h3">① 使用者 / 瀏覽器 — UI 層</text>
+
+  <g>
+    <rect x="62" y="146" width="270" height="86" class="card" rx="8"/>
+    <text x="74" y="166" class="node-title">index.html 頂部工具列</text>
+    <text x="74" y="184" class="node-desc">全部靜音・全螢幕・設定影片網址</text>
+
+    <rect x="345" y="146" width="200" height="86" class="card" rx="8"/>
+    <text x="357" y="166" class="node-title">video-grid</text>
+    <text x="357" y="184" class="node-desc">6 格 3×2 網格</text>
+    <text x="357" y="200" class="node-desc">RWD：平板 2×3、手機 1×6</text>
+
+    <rect x="558" y="146" width="200" height="86" class="card" rx="8"/>
+    <text x="570" y="166" class="node-title">settings-overlay</text>
+    <text x="570" y="184" class="node-desc">6 組網址輸入・清空全部</text>
+    <text x="570" y="200" class="node-desc">分享連結・套用設定</text>
+
+    <rect x="771" y="146" width="170" height="40" class="card" rx="8"/>
+    <text x="783" y="166" class="node-title" font-size="11">expanded-overlay</text>
+    <text x="771" y="200" width="170" height="40" class="card" rx="8"/>
+    <rect x="771" y="200" width="170" height="32" class="card" rx="8"/>
+    <text x="783" y="220" class="node-desc">toast-container</text>
+  </g>
+
+  <!-- Arrow 1→2 -->
+  <path d="M 500 250 L 500 280" class="arrow"/>
+  <polygon points="500,288 494,276 506,276" class="arrowhead"/>
+  <text x="514" y="270" class="node-desc">使用者互動 → app.js 事件處理</text>
+
+  <!-- Layer 2 -->
+  <rect x="40" y="292" width="920" height="140" class="layerbox" rx="10"/>
+  <rect x="56" y="282" width="230" height="18" class="paper" stroke="#E7E3DA"/>
+  <text x="62" y="295" class="tag">LAYER 2 · LOGIC (app.js)</text>
+  <text x="62" y="324" class="h3">② 應用邏輯層 — class YouTubeCombo</text>
+
+  <g>
+    <rect x="62" y="338" width="215" height="78" class="card" rx="8"/>
+    <text x="74" y="358" class="node-title" font-size="11">extractVideoId()</text>
+    <text x="74" y="376" class="node-desc">解析 4 種網址格式</text>
+    <text x="74" y="392" class="node-desc">+ 純 11 碼 ID</text>
+
+    <rect x="292" y="338" width="260" height="78" class="card" rx="8"/>
+    <text x="304" y="358" class="node-title" font-size="11">renderVideoGrid() / renderVideoInputs()</text>
+    <text x="304" y="378" class="node-desc">依 videoUrls[6] 狀態重繪畫面</text>
+
+    <rect x="567" y="338" width="230" height="78" class="card" rx="8"/>
+    <text x="579" y="358" class="node-title" font-size="11">applySettings() / shareSettings()</text>
+    <text x="579" y="378" class="node-desc">設定生命週期與分享邏輯</text>
+
+    <rect x="812" y="338" width="128" height="78" class="card" rx="8"/>
+    <text x="824" y="358" class="node-title" font-size="10.5">handleKeydown()</text>
+    <text x="824" y="376" class="node-desc" font-size="10.5">F／M／ESC</text>
+  </g>
+
+  <path d="M 500 432 L 500 462" class="arrow"/>
+  <polygon points="500,470 494,458 506,458" class="arrowhead"/>
+  <text x="514" y="452" class="node-desc">呼叫瀏覽器原生 API</text>
+
+  <!-- Layer 3 -->
+  <rect x="40" y="474" width="920" height="110" class="layerbox" rx="10"/>
+  <rect x="56" y="464" width="180" height="18" class="paper" stroke="#E7E3DA"/>
+  <text x="62" y="477" class="tag">LAYER 3 · BROWSER API</text>
+  <text x="62" y="506" class="h3">③ 瀏覽器 API 層</text>
+
+  <g>
+    <rect x="62" y="520" width="280" height="52" class="card" rx="8"/>
+    <text x="74" y="540" class="node-title" font-size="11">Fullscreen API</text>
+    <text x="74" y="558" class="node-desc">requestFullscreen / exitFullscreen</text>
+
+    <rect x="360" y="520" width="280" height="52" class="card" rx="8"/>
+    <text x="372" y="540" class="node-title" font-size="11">Clipboard API</text>
+    <text x="372" y="558" class="node-desc">navigator.clipboard.writeText</text>
+
+    <rect x="658" y="520" width="282" height="52" class="card" rx="8"/>
+    <text x="670" y="540" class="node-title" font-size="11">URLSearchParams</text>
+    <text x="670" y="558" class="node-desc">讀取網址 ?videos= 參數</text>
+  </g>
+
+  <path d="M 500 584 L 500 610" class="arrow"/>
+  <polygon points="500,618 494,606 506,606" class="arrowhead"/>
+
+  <!-- KEYSTONE -->
+  <rect x="40" y="622" width="920" height="230" class="keybox" rx="10"/>
+  <rect x="56" y="612" width="230" height="20" fill="#FBFAF7" stroke="#2E4B8F"/>
+  <text x="66" y="626" class="tagaccent">KEYSTONE · 關鍵設計決定</text>
+  <text x="62" y="660" class="h3accent">🔑 URL 即狀態 — 零後端也能分享整組播放組合</text>
+
+  <text x="62" y="690" class="body-text">本專案刻意不建立任何伺服器或資料庫。shareSettings() 把 6 組影片的 videoId 直接編碼進網址查詢字串</text>
+  <text x="62" y="710" class="body-text">?videos=id1,id2,...，複製此連結給任何人，對方開啟頁面時 checkUrlParams() 會自動解碼並寫回自己瀏覽器的</text>
+  <text x="62" y="730" class="body-text">localStorage。整個「分享」功能不經過任何後端 API——URL 字串本身就是唯一的傳輸與儲存媒介。</text>
+
+  <!-- flow chips -->
+  <g class="flowtext">
+    <rect x="62" y="756" width="140" height="30" class="flowstep"/>
+    <text x="132" y="775" text-anchor="middle" class="flowtext">設定輸入 6 組網址</text>
+
+    <path d="M 206 771 L 230 771" class="arrow"/><polygon points="236,771 226,766 226,776" class="arrowhead"/>
+
+    <rect x="240" y="756" width="150" height="30" class="flowstep"/>
+    <text x="315" y="775" text-anchor="middle" class="flowtext">shareSettings() 編碼</text>
+
+    <path d="M 394 771 L 418 771" class="arrow"/><polygon points="424,771 414,766 414,776" class="arrowhead"/>
+
+    <rect x="428" y="756" width="160" height="30" class="flowstep"/>
+    <text x="508" y="775" text-anchor="middle" class="flowtext">?videos=id1,id2,…</text>
+
+    <path d="M 592 771 L 616 771" class="arrow"/><polygon points="622,771 612,766 612,776" class="arrowhead"/>
+
+    <rect x="626" y="756" width="130" height="30" class="flowstep"/>
+    <text x="691" y="775" text-anchor="middle" class="flowtext">複製連結給他人</text>
+
+    <path d="M 62 800 L 62 800" class="arrow"/>
+    <rect x="62" y="798" width="180" height="30" class="flowstep"/>
+    <text x="152" y="817" text-anchor="middle" class="flowtext">checkUrlParams() 解碼</text>
+
+    <path d="M 246 813 L 270 813" class="arrow"/><polygon points="276,813 266,808 266,818" class="arrowhead"/>
+
+    <rect x="280" y="798" width="160" height="30" class="flowstep"/>
+    <text x="360" y="817" text-anchor="middle" class="flowtext">寫回 localStorage</text>
+  </g>
+
+  <path d="M 500 852 L 500 878" class="arrow"/>
+  <polygon points="500,886 494,874 506,874" class="arrowhead"/>
+  <text x="514" y="876" class="node-desc">本機持久化 + 對外請求</text>
+
+  <!-- Layer 4 -->
+  <rect x="40" y="898" width="920" height="100" class="layerbox" rx="10"/>
+  <rect x="56" y="888" width="180" height="18" class="paper" stroke="#E7E3DA"/>
+  <text x="62" y="901" class="tag">LAYER 4 · LOCAL STORAGE</text>
+  <text x="62" y="930" class="h3">④ 本機持久化</text>
+  <rect x="62" y="944" width="878" height="42" class="card" rx="8"/>
+  <text x="74" y="962" class="node-title" font-size="11">localStorage["youtubeComboUrls"]</text>
+  <text x="74" y="978" class="node-desc">JSON 陣列，儲存 6 組網址，下次開啟自動載入；清除瀏覽器資料會遺失（HANDOFF 已知地雷）</text>
+
+  <path d="M 500 1000 L 500 1026" class="arrow"/>
+  <polygon points="500,1034 494,1022 506,1022" class="arrowhead"/>
+
+  <!-- Layer 5 -->
+  <rect x="40" y="1046" width="920" height="150" class="layerbox" rx="10"/>
+  <rect x="56" y="1036" width="230" height="18" class="paper" stroke="#E7E3DA"/>
+  <text x="62" y="1049" class="tag">LAYER 5 · EXTERNAL（未受控）</text>
+  <text x="62" y="1078" class="h3">⑤ 外部依賴（第三方服務）</text>
+
+  <rect x="62" y="1092" width="440" height="60" class="card" rx="8"/>
+  <text x="74" y="1112" class="node-title" font-size="11">YouTube iframe embed</text>
+  <text x="74" y="1130" class="node-desc">youtube.com/embed/{videoId}?autoplay=1&amp;mute=1&amp;enablejsapi=1</text>
+  <text x="74" y="1144" class="node-desc">播放核心，本工具不代管影片內容</text>
+
+  <rect x="518" y="1092" width="422" height="60" class="card" rx="8"/>
+  <text x="530" y="1112" class="node-title" font-size="11">Google Fonts CDN</text>
+  <text x="530" y="1130" class="node-desc">Inter + Noto Sans TC（&lt;link&gt; 引入，非自包含依賴）</text>
+
+  <text x="62" y="1178" class="node-desc" fill="#1F7A54">✓ 無 npm 依賴・零建置步驟　✓ 可直接部署 GitHub Pages</text>
+  <text x="62" y="1196" class="node-desc" fill="#B8860B">▸ file:// 本地開啟時 YouTube iframe 可能受 CSP 限制（建議本地 HTTP server 測試）</text>
+
+  <!-- Legend -->
+  <line x1="40" y1="1230" x2="960" y2="1230" stroke="#E7E3DA" stroke-width="1"/>
+  <rect x="40" y="1250" width="14" height="14" class="card" rx="3"/>
+  <text x="62" y="1261" class="node-desc">一般節點（已確認，來自實讀程式碼）</text>
+  <rect x="330" y="1250" width="14" height="14" fill="#EAEEF7" stroke="#2E4B8F" rx="3"/>
+  <text x="352" y="1261" class="node-desc">Keystone 關鍵設計決定</text>
+  <text x="560" y="1261" class="node-desc">▸ 進行中／備註　✓ 已確認　✗ 未實作</text>
+
+  <line x1="40" y1="1290" x2="960" y2="1290" stroke="#E7E3DA" stroke-width="1"/>
+  <text x="40" y="1312" class="node-desc">Youtube-combo · docs/architecture.svg · 依 index.html / app.js / styles.css / HANDOFF.md 實讀整理，未臆造元件</text>
+
+</svg>

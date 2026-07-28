@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<title>YouTube Combo — 架構圖</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+:root{
+  --paper:#FBFAF7; --ink:#181B20; --muted:#6B7178;
+  --line:#E7E3DA; --accent:#2E4B8F; --accent-soft:#EAEEF7;
+  --ok:#1F7A54; --err:#B03A2E; --warn:#B8860B;
+  --serif:"Iowan Old Style",Georgia,"Times New Roman",serif;
+  --sans:ui-sans-serif,system-ui,"Segoe UI",Roboto,"Noto Sans TC",sans-serif;
+  --mono:ui-monospace,"SF Mono","Cascadia Code",Menlo,monospace;
+}
+*{box-sizing:border-box;}
+body{
+  margin:0; background:var(--paper); color:var(--ink);
+  font-family:var(--sans); padding:48px 24px 80px;
+}
+.wrap{max-width:1080px; margin:0 auto;}
+header.page{
+  display:flex; align-items:baseline; justify-content:space-between;
+  border-bottom:1px solid var(--line); padding-bottom:20px; margin-bottom:36px;
+  flex-wrap:wrap; gap:12px;
+}
+.wordmark{
+  font-family:var(--serif); font-size:28px; letter-spacing:.01em;
+}
+.wordmark .dot{color:var(--accent);}
+.subtitle{font-family:var(--mono); font-size:11px; letter-spacing:.1em; color:var(--muted); text-transform:uppercase;}
+.meta{font-family:var(--mono); font-size:11px; color:var(--muted); text-align:right; line-height:1.8;}
+.meta .badge{
+  display:inline-block; border:1px solid var(--line); border-radius:5px;
+  padding:1px 8px; margin-left:6px; color:var(--warn); font-size:10px;
+}
+
+.section-title{
+  font-family:var(--mono); font-size:11px; letter-spacing:.1em; text-transform:uppercase;
+  color:var(--muted); margin:0 0 14px;
+}
+
+.layer{
+  border:1px solid var(--line); border-radius:10px; background:#fff;
+  padding:18px 20px; margin-bottom:16px; position:relative;
+}
+.layer .layer-tag{
+  font-family:var(--mono); font-size:10px; letter-spacing:.1em; color:var(--muted);
+  text-transform:uppercase; position:absolute; top:-9px; left:16px;
+  background:var(--paper); padding:0 8px;
+}
+.layer h3{
+  margin:6px 0 12px; font-family:var(--serif); font-size:17px; font-weight:normal;
+}
+.node-row{display:flex; flex-wrap:wrap; gap:10px;}
+.node{
+  border:1px solid var(--line); border-radius:8px; background:var(--paper);
+  padding:10px 14px; font-size:13px; flex:1 1 200px; min-width:180px;
+}
+.node code{font-family:var(--mono); font-size:11.5px; color:var(--accent);}
+.node .desc{color:var(--muted); font-size:12px; margin-top:4px; line-height:1.5;}
+
+.arrow-down{
+  text-align:center; color:var(--muted); font-family:var(--mono); font-size:12px;
+  margin:2px 0 14px; letter-spacing:.05em;
+}
+.arrow-down .glyph{color:var(--accent); font-size:16px;}
+
+/* keystone */
+.keystone{
+  border:2px solid var(--accent); background:var(--accent-soft); border-radius:10px;
+  padding:20px 22px; margin:8px 0 24px; position:relative;
+}
+.keystone .layer-tag{
+  font-family:var(--mono); font-size:10px; letter-spacing:.1em; color:var(--accent);
+  text-transform:uppercase; position:absolute; top:-10px; left:16px;
+  background:var(--paper); padding:0 8px; border:1px solid var(--accent); border-radius:4px;
+}
+.keystone h3{
+  margin:6px 0 10px; font-family:var(--serif); font-size:19px; font-weight:normal; color:var(--accent);
+}
+.keystone p{margin:0 0 8px; font-size:13.5px; line-height:1.75; color:var(--ink);}
+.keystone .flow{
+  font-family:var(--mono); font-size:12px; color:var(--accent); margin-top:10px;
+  display:flex; align-items:center; gap:8px; flex-wrap:wrap;
+}
+.keystone .flow span.step{
+  border:1px solid var(--accent); border-radius:6px; padding:3px 9px; background:#fff;
+}
+.keystone .flow span.sep{color:var(--muted);}
+
+.unconfirmed{
+  border-style:dashed; border-color:var(--warn); color:var(--muted);
+}
+.unconfirmed .tag{color:var(--warn);}
+
+.legend{
+  display:flex; gap:24px; flex-wrap:wrap; margin-top:40px; padding-top:20px;
+  border-top:1px solid var(--line); font-size:12px; color:var(--muted);
+}
+.legend .item{display:flex; align-items:center; gap:6px;}
+.legend .sw{width:14px; height:14px; border-radius:4px; display:inline-block; border:1px solid var(--line);}
+.legend .sw.accent{background:var(--accent-soft); border-color:var(--accent);}
+.legend .sw.paper{background:var(--paper);}
+
+.buildlog{
+  font-family:var(--mono); font-size:11.5px; color:var(--muted); margin-top:8px;
+}
+.buildlog .ok{color:var(--ok);}
+.buildlog .warn{color:var(--warn);}
+
+footer.page{
+  margin-top:48px; padding-top:16px; border-top:1px solid var(--line);
+  font-family:var(--mono); font-size:11px; color:var(--muted);
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="page">
+    <div>
+      <div class="wordmark">Youtube-combo<span class="dot">.</span></div>
+      <div class="subtitle">System Architecture — 五層靜態網頁架構</div>
+    </div>
+    <div class="meta">
+      本工具無後端 / 無資料庫 / 無 Worker<span class="badge">已確認</span><br>
+      架構依 index.html / app.js / styles.css 實讀整理
+    </div>
+  </header>
+
+  <div class="section-title">▸ 由上而下五層</div>
+
+  <!-- Layer 1 -->
+  <div class="layer">
+    <span class="layer-tag">Layer 1 · UI</span>
+    <h3>① 使用者 / 瀏覽器 — UI 層</h3>
+    <div class="node-row">
+      <div class="node"><code>index.html — 頂部工具列</code><div class="desc">全部靜音 ・ 全螢幕 ・ 設定影片網址</div></div>
+      <div class="node"><code>video-grid</code><div class="desc">6 格 3×2 網格（RWD：平板 2×3、手機 1×6 直列）</div></div>
+      <div class="node"><code>settings-overlay</code><div class="desc">設定面板：6 組網址輸入、清空全部、分享連結、套用設定</div></div>
+      <div class="node"><code>expanded-overlay</code><div class="desc">點擊放大鈕 → 單片全幅播放</div></div>
+      <div class="node"><code>toast-container</code><div class="desc">操作結果提示（成功／錯誤／資訊）</div></div>
+    </div>
+  </div>
+
+  <div class="arrow-down"><span class="glyph">▾</span> 使用者互動觸發 app.js 事件處理</div>
+
+  <!-- Layer 2 -->
+  <div class="layer">
+    <span class="layer-tag">Layer 2 · Logic</span>
+    <h3>② 應用邏輯層 — app.js（class YouTubeCombo）</h3>
+    <div class="node-row">
+      <div class="node"><code>extractVideoId()</code><div class="desc">正規表示式解析 4 種網址格式 + 純 11 碼 ID</div></div>
+      <div class="node"><code>renderVideoGrid() / renderVideoInputs()</code><div class="desc">依 videoUrls[6] 狀態重繪畫面</div></div>
+      <div class="node"><code>applySettings() / clearAllUrls() / shareSettings()</code><div class="desc">設定生命週期與分享邏輯</div></div>
+      <div class="node"><code>handleKeydown()</code><div class="desc">F 全螢幕 ・ M 靜音 ・ ESC 關閉面板</div></div>
+    </div>
+  </div>
+
+  <div class="arrow-down"><span class="glyph">▾</span> 呼叫瀏覽器原生 API</div>
+
+  <!-- Layer 3 -->
+  <div class="layer">
+    <span class="layer-tag">Layer 3 · Browser API</span>
+    <h3>③ 瀏覽器 API 層</h3>
+    <div class="node-row">
+      <div class="node"><code>Fullscreen API</code><div class="desc">requestFullscreen / exitFullscreen / fullscreenchange</div></div>
+      <div class="node"><code>Clipboard API</code><div class="desc">navigator.clipboard.writeText（分享連結複製）</div></div>
+      <div class="node"><code>URLSearchParams</code><div class="desc">讀取網址 <code>?videos=</code> 參數</div></div>
+    </div>
+  </div>
+
+  <div class="arrow-down"><span class="glyph">▾</span> 持久化 / 序列化</div>
+
+  <!-- KEYSTONE -->
+  <div class="keystone">
+    <span class="layer-tag">Keystone · 關鍵設計決定</span>
+    <h3>🔑 URL 即狀態 — 零後端也能分享整組播放組合</h3>
+    <p>
+      本專案刻意不建立任何伺服器或資料庫。<code>shareSettings()</code> 把 6 組影片的 videoId
+      直接編碼進網址查詢字串 <code>?videos=id1,id2,...</code>，複製此連結給任何人，
+      對方開啟頁面時 <code>checkUrlParams()</code> 會自動解碼並寫回自己瀏覽器的
+      <code>localStorage</code>。整個「分享」功能不經過任何後端 API——URL 字串本身就是
+      唯一的傳輸與儲存媒介。
+    </p>
+    <div class="flow">
+      <span class="step">settings 輸入 6 組網址</span><span class="sep">→</span>
+      <span class="step">shareSettings() 編碼</span><span class="sep">→</span>
+      <span class="step">?videos=id1,id2,…</span><span class="sep">→</span>
+      <span class="step">複製連結給他人</span><span class="sep">→</span>
+      <span class="step">checkUrlParams() 解碼</span><span class="sep">→</span>
+      <span class="step">寫回 localStorage</span>
+    </div>
+  </div>
+
+  <div class="arrow-down"><span class="glyph">▾</span> 本機持久化 + 對外請求</div>
+
+  <!-- Layer 4 -->
+  <div class="layer">
+    <span class="layer-tag">Layer 4 · Local Storage</span>
+    <h3>④ 本機持久化</h3>
+    <div class="node-row">
+      <div class="node"><code>localStorage["youtubeComboUrls"]</code><div class="desc">JSON 陣列，儲存 6 組網址，下次開啟自動載入；清除瀏覽器資料會遺失（HANDOFF 已知地雷）</div></div>
+    </div>
+  </div>
+
+  <!-- Layer 5 -->
+  <div class="layer">
+    <span class="layer-tag">Layer 5 · External</span>
+    <h3>⑤ 外部依賴（第三方，未受控）</h3>
+    <div class="node-row">
+      <div class="node"><code>YouTube iframe embed</code><div class="desc">youtube.com/embed/{videoId}?autoplay=1&mute=1&enablejsapi=1 — 播放核心，本工具不代管影片內容</div></div>
+      <div class="node"><code>Google Fonts CDN</code><div class="desc">Inter + Noto Sans TC（index.html &lt;link&gt; 引入，非自包含依賴）</div></div>
+    </div>
+    <div class="buildlog">
+      ✓ 無 npm 依賴・零建置步驟　✓ 可直接部署 GitHub Pages
+      <span class="warn">▸ file:// 本地開啟時 YouTube iframe 可能受 CSP 限制（HANDOFF 已知地雷，建議本地 HTTP server 測試）</span>
+    </div>
+  </div>
+
+  <div class="legend">
+    <div class="item"><span class="sw paper"></span> 一般節點（已確認，來自實讀程式碼）</div>
+    <div class="item"><span class="sw accent"></span> Keystone 關鍵設計決定</div>
+    <div class="item">▸ 進行中／備註　✓ 已確認　✗ 未實作</div>
+  </div>
+
+  <footer class="page">
+    Youtube-combo · docs/architecture.html · 依 index.html / app.js / styles.css / HANDOFF.md 實讀整理，未臆造元件
+  </footer>
+
+</div>
+</body>
+</html>

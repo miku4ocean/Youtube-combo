@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<title>Mockup — 前台・主畫面（6 格影片網格）</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+:root{
+  --paper:#FBFAF7; --ink:#181B20; --muted:#6B7178;
+  --line:#E7E3DA; --accent:#2E4B8F; --accent-soft:#EAEEF7;
+  --ok:#1F7A54; --err:#B03A2E; --warn:#B8860B;
+  --serif:"Iowan Old Style",Georgia,"Times New Roman",serif;
+  --sans:ui-sans-serif,system-ui,"Segoe UI",Roboto,"Noto Sans TC",sans-serif;
+  --mono:ui-monospace,"SF Mono","Cascadia Code",Menlo,monospace;
+}
+*{box-sizing:border-box;}
+body{margin:0; background:var(--paper); color:var(--ink); font-family:var(--sans);}
+.mockup-banner{
+  background:var(--accent-soft); border-bottom:1px solid var(--line);
+  padding:8px 20px; font-family:var(--mono); font-size:11px; letter-spacing:.08em;
+  color:var(--accent); text-transform:uppercase; display:flex; justify-content:space-between; flex-wrap:wrap; gap:6px;
+}
+.mockup-banner a{color:var(--accent);}
+
+.app-toolbar{
+  display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px;
+  padding:14px 24px; border-bottom:1px solid var(--line); background:#fff;
+}
+.wordmark{font-family:var(--serif); font-size:20px;}
+.wordmark .dot{color:var(--accent);}
+.status{
+  font-family:var(--mono); font-size:11px; letter-spacing:.08em; color:var(--muted);
+  border:1px solid var(--line); border-radius:20px; padding:5px 14px; display:flex; align-items:center; gap:6px;
+}
+.status .dot-ind{width:7px; height:7px; border-radius:50%; background:var(--ok); display:inline-block;}
+.toolbar-actions{display:flex; gap:10px;}
+.btn{
+  border:1px solid var(--line); border-radius:8px; padding:8px 14px; font-size:12.5px;
+  background:#fff; color:var(--ink); font-family:var(--sans);
+}
+.btn.primary{background:var(--accent); color:#fff; border-color:var(--accent); font-weight:600;}
+
+.section-title{
+  font-family:var(--mono); font-size:11px; letter-spacing:.1em; text-transform:uppercase;
+  color:var(--muted); padding:16px 24px 0;
+}
+
+.grid-wrap{padding:16px 24px 40px;}
+.video-grid{
+  display:grid; grid-template-columns:repeat(3, 1fr); gap:14px; max-width:1080px; margin:0 auto;
+}
+.cell{
+  aspect-ratio:16/9; border:1px solid var(--line); border-radius:10px; background:#fff;
+  position:relative; display:flex; align-items:center; justify-content:center; flex-direction:column; gap:8px;
+}
+.cell .num{
+  position:absolute; top:8px; left:10px; font-family:var(--mono); font-size:11px; color:var(--muted);
+}
+.cell .expand{
+  position:absolute; top:8px; right:10px; width:22px; height:22px; border:1px solid var(--line);
+  border-radius:5px; font-size:10px; color:var(--muted); display:flex; align-items:center; justify-content:center;
+}
+.cell.filled{background:var(--accent-soft); border-style:solid;}
+.cell.filled .play{
+  width:0; height:0; border-top:11px solid transparent; border-bottom:11px solid transparent;
+  border-left:18px solid var(--accent);
+}
+.cell.filled .label{font-family:var(--mono); font-size:11px; color:var(--accent);}
+.cell.empty .placeholder-icon{
+  width:34px; height:24px; border:1.5px solid var(--line); border-radius:4px; position:relative;
+}
+.cell.empty .placeholder-icon::after{
+  content:""; position:absolute; left:12px; top:5px; width:0; height:0;
+  border-top:6px solid transparent; border-bottom:6px solid transparent; border-left:9px solid var(--line);
+}
+.cell.empty .label{font-family:var(--sans); font-size:12px; color:var(--muted);}
+
+footer.note{
+  max-width:1080px; margin:0 auto; padding:0 24px; font-family:var(--mono); font-size:11px; color:var(--muted);
+}
+</style>
+</head>
+<body>
+
+<div class="mockup-banner">
+  <span>MOCKUP · 前台 · 主畫面（video-grid） — 依 index.html + app.js 實際 DOM 結構繪製</span>
+  <a href="index.html">← 返回 mockup 總覽</a>
+</div>
+
+<header class="app-toolbar">
+  <div class="wordmark">Youtube Combo<span class="dot">.</span></div>
+  <div class="status"><span class="dot-ind"></span> 已載入 3 個影片</div>
+  <div class="toolbar-actions">
+    <div class="btn">🔇 全部靜音</div>
+    <div class="btn">⛶ 全螢幕模式</div>
+    <div class="btn primary">⚙ 設定</div>
+  </div>
+</header>
+
+<div class="section-title">▸ VIDEO GRID — 3×2（RWD：平板 2×3 ／ 手機 1×6 直列）</div>
+
+<div class="grid-wrap">
+  <div class="video-grid">
+    <div class="cell filled"><span class="num">1</span><div class="expand">⤢</div><div class="play"></div><span class="label">直播中</span></div>
+    <div class="cell filled"><span class="num">2</span><div class="expand">⤢</div><div class="play"></div><span class="label">直播中</span></div>
+    <div class="cell filled"><span class="num">3</span><div class="expand">⤢</div><div class="play"></div><span class="label">直播中</span></div>
+    <div class="cell empty"><span class="num">4</span><div class="placeholder-icon"></div><span class="label">點擊設定影片 4</span></div>
+    <div class="cell empty"><span class="num">5</span><div class="placeholder-icon"></div><span class="label">點擊設定影片 5</span></div>
+    <div class="cell empty"><span class="num">6</span><div class="placeholder-icon"></div><span class="label">點擊設定影片 6</span></div>
+  </div>
+  <footer class="note" style="margin-top:20px;">
+    快捷鍵：F 全螢幕 ・ M 靜音 ・ ESC 關閉面板 ／ 空格已載入格子點擊「⤢」放大單片檢視 ／ 空白格子點擊任意處開啟設定面板
+  </footer>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<title>Mockup — 前台・放大檢視（expanded-overlay）</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+:root{
+  --paper:#FBFAF7; --ink:#181B20; --muted:#6B7178;
+  --line:#E7E3DA; --accent:#2E4B8F; --accent-soft:#EAEEF7;
+  --ok:#1F7A54; --err:#B03A2E; --warn:#B8860B;
+  --serif:"Iowan Old Style",Georgia,"Times New Roman",serif;
+  --sans:ui-sans-serif,system-ui,"Segoe UI",Roboto,"Noto Sans TC",sans-serif;
+  --mono:ui-monospace,"SF Mono","Cascadia Code",Menlo,monospace;
+}
+*{box-sizing:border-box;}
+body{margin:0; background:var(--paper); color:var(--ink); font-family:var(--sans);}
+.mockup-banner{
+  background:var(--accent-soft); border-bottom:1px solid var(--line);
+  padding:8px 20px; font-family:var(--mono); font-size:11px; letter-spacing:.08em;
+  color:var(--accent); text-transform:uppercase; display:flex; justify-content:space-between; flex-wrap:wrap; gap:6px;
+}
+.mockup-banner a{color:var(--accent);}
+
+.stage{
+  min-height:calc(100vh - 40px); display:flex; align-items:center; justify-content:center; padding:24px; background:var(--ink);
+  position:relative;
+}
+.close{
+  position:absolute; top:20px; right:24px; width:34px; height:34px; border:1px solid rgba(255,255,255,.3);
+  border-radius:8px; color:#fff; display:flex; align-items:center; justify-content:center; font-size:16px;
+}
+.video-frame{
+  width:100%; max-width:960px; aspect-ratio:16/9; background:#111; border:1px solid #333; border-radius:10px;
+  display:flex; align-items:center; justify-content:center; flex-direction:column; gap:14px;
+}
+.play-big{
+  width:0; height:0; border-top:22px solid transparent; border-bottom:22px solid transparent; border-left:34px solid var(--accent-soft);
+}
+.video-frame .label{font-family:var(--mono); font-size:12px; letter-spacing:.08em; color:#8a8f98;}
+
+.note-bar{
+  position:absolute; bottom:16px; left:0; right:0; text-align:center; font-family:var(--mono); font-size:11px; color:#8a8f98;
+}
+</style>
+</head>
+<body>
+
+<div class="mockup-banner">
+  <span>MOCKUP · 前台 · 放大檢視（expanded-overlay，點擊格子「⤢」進入）</span>
+  <a href="index.html">← 返回 mockup 總覽</a>
+</div>
+
+<div class="stage">
+  <div class="close">✕</div>
+  <div class="video-frame">
+    <div class="play-big"></div>
+    <span class="label">單片全幅播放 · autoplay=1 enablejsapi=1</span>
+  </div>
+  <div class="note-bar">ESC 或點擊背景 ／ 右上角 ✕ 關閉放大檢視，返回 6 格網格</div>
+</div>
+
+</body>
+</html>
