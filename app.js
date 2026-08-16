@@ -239,7 +239,11 @@ class YouTubeCombo {
             try {
                 const urls = videos.split(',').map(decodeURIComponent);
                 for (let i = 0; i < Math.min(urls.length, this.videoCount); i++) {
-                    if (urls[i]) this.videoUrls[i] = urls[i];
+                    // 分享連結中「存在但為空字串」的欄位代表分享者刻意留空，
+                    // 必須覆蓋掉（可能殘留自 localStorage 的）舊值，
+                    // 否則收到連結的人打開後會看到自己先前設定的舊影片復活，
+                    // 而不是連結實際指定的內容。
+                    this.videoUrls[i] = urls[i] || '';
                 }
                 this.saveSettings();
             } catch (e) {

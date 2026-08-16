@@ -290,7 +290,9 @@ body {
 
 .empty-text {
     font-size: var(--font-size-sm);
-    color: var(--text-muted);
+    /* 原用 --text-muted (#adb5bd) 在白底上對比度僅 2.07:1，未達 WCAG AA
+       4.5:1 門檻；改用 --text-secondary 使其可正常閱讀（實測 8.18:1）。 */
+    color: var(--text-secondary);
 }
 
 .video-number {
@@ -603,7 +605,9 @@ body {
     align-items: center;
     gap: var(--spacing-sm);
     font-size: var(--font-size-xs);
-    color: var(--text-muted);
+    /* 原用 --text-muted 在 settings-footer 的實際合成背景上對比度僅 1.94:1，
+       未達 WCAG AA 4.5:1 門檻；改用 --text-secondary（實測 ≈7.6:1）。 */
+    color: var(--text-secondary);
 }
 
 .tip svg {
@@ -790,9 +794,24 @@ body {
         display: none;
     }
 
+    /* 桌機／平板橫向刻意把 6 格塞滿單一螢幕高度（video-wall 免捲動）；
+       但窄螢幕直向硬塞 6 列在固定高度內，會把每格壓成僅約 100~160px 高
+       的細條（實測寬高比 3.7:1～4.8:1，遠非 16:9，等同看不清楚）。
+       改為讓格子維持 16:9、grid 依內容自然增高，容器改直向捲動。 */
+    .video-grid-container {
+        align-items: flex-start;
+    }
+
     .video-grid {
         grid-template-columns: 1fr;
-        grid-template-rows: repeat(6, 1fr);
+        grid-template-rows: none;
+        grid-auto-rows: auto;
+        height: auto;
+        min-height: calc(100vh - var(--toolbar-height));
+    }
+
+    .video-cell {
+        aspect-ratio: 16 / 9;
     }
 
     .settings-panel {
