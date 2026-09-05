@@ -1,7 +1,7 @@
 /* ===== CSS Variables & Design Tokens - Nordic Silver White Theme ===== */
 :root {
     /* Colors - Nordic Light Theme */
-    --bg-primary: #f8f9fa;
+    --bg-primary: #f9f8f6;
     --bg-secondary: #ffffff;
     --bg-tertiary: #e9ecef;
     --bg-card: rgba(255, 255, 255, 0.9);
@@ -9,7 +9,7 @@
     --bg-glass-hover: rgba(0, 0, 0, 0.06);
 
     /* Accent Colors - Soft Nordic */
-    --accent-primary: #495057;
+    --accent-primary: #57534E;
     --accent-secondary: #6c8ea0;
     --accent-tertiary: #868e96;
     --accent-highlight: #339af0;
@@ -211,7 +211,7 @@ body {
 }
 
 .toolbar-btn.primary:hover {
-    background: #343a40;
+    background: #44403c;
     box-shadow: var(--shadow-md);
 }
 
@@ -590,7 +590,7 @@ body {
 }
 
 .action-btn.primary:hover {
-    background: #343a40;
+    background: #44403c;
     box-shadow: var(--shadow-md);
 }
 

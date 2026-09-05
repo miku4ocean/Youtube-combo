@@ -100,7 +100,7 @@ test('北歐銀白主題關鍵樣式元素存在（不做像素比對）', async
   });
 
   // 北歐銀白：亮色、偏白/灰的背景色階（非深色主題）
-  expect(vars.bgPrimary).toBe('#f8f9fa');
+  expect(vars.bgPrimary).toBe('#f9f8f6');
   expect(vars.bgSecondary).toBe('#ffffff');
   expect(vars.bgTertiary).toBe('#e9ecef');
 

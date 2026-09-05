@@ -26,7 +26,7 @@ test('CSS 變數：北歐銀白色階正確（亮色系、非深色主題）', a
     return out;
   });
 
-  expect(vars['--bg-primary']).toBe('#f8f9fa');
+  expect(vars['--bg-primary']).toBe('#f9f8f6');
   expect(vars['--bg-secondary']).toBe('#ffffff');
   expect(vars['--bg-tertiary']).toBe('#e9ecef');
   expect(vars['--text-primary']).toBe('#212529');
