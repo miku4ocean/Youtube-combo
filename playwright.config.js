@@ -1,7 +1,7 @@
 // @ts-check
 const { defineConfig, devices } = require('@playwright/test');
 
-const PORT = 9870;
+const PORT = Number(process.env.E2E_PORT) || 9870;
 
 module.exports = defineConfig({
   testDir: './tests',

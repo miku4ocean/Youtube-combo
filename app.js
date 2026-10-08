@@ -74,6 +74,8 @@ class YouTubeCombo {
     // URL Parsing
     extractVideoId(url) {
         if (!url) return null;
+        url = String(url).trim();
+        if (!url) return null;
         
         const patterns = [
             /(?:youtube(?:-nocookie)?\.com\/watch\?v=|youtu\.be\/|youtube(?:-nocookie)?\.com\/embed\/|youtube(?:-nocookie)?\.com\/live\/)([a-zA-Z0-9_-]{11})/,
@@ -181,6 +183,7 @@ class YouTubeCombo {
                         </svg>
                     </button>
                 </div>
+                <div class="video-input-error" id="videoError${i}" role="alert" aria-live="polite" hidden></div>
             `;
             
             const input = group.querySelector('.video-input');
@@ -188,16 +191,41 @@ class YouTubeCombo {
             input.value = this.videoUrls[i] || '';
             input.addEventListener('input', (e) => {
                 this.videoUrls[e.target.dataset.index] = e.target.value;
+                this.validateVideoInput(i);
             });
+            input.addEventListener('blur', () => this.validateVideoInput(i));
             
             const clearBtn = group.querySelector('.clear-input-btn');
             clearBtn.addEventListener('click', () => {
                 input.value = '';
                 this.videoUrls[i] = '';
+                this.validateVideoInput(i);
             });
             
             this.videoInputs.appendChild(group);
         }
+    }
+
+    // 驗證單一輸入欄：非空且無法解析出影片 ID 時顯示中文錯誤；回傳是否有效
+    validateVideoInput(i) {
+        const input = document.getElementById(`videoInput${i}`);
+        const err = document.getElementById(`videoError${i}`);
+        if (!input || !err) return true;
+        const value = input.value.trim();
+        const invalid = value !== '' && !this.extractVideoId(value);
+        input.classList.toggle('invalid', invalid);
+        if (invalid) {
+            input.setAttribute('aria-invalid', 'true');
+            input.setAttribute('aria-describedby', err.id);
+            err.textContent = '這不是有效的 YouTube 網址，請貼上 youtube.com/watch?v=…、youtu.be/… 或 11 碼影片 ID';
+            err.hidden = false;
+        } else {
+            input.removeAttribute('aria-invalid');
+            input.removeAttribute('aria-describedby');
+            err.textContent = '';
+            err.hidden = true;
+        }
+        return !invalid;
     }
 
     openSettings() {
@@ -211,6 +239,16 @@ class YouTubeCombo {
     }
 
     applySettings() {
+        const badIdx = [];
+        for (let i = 0; i < this.videoCount; i++) {
+            if (!this.validateVideoInput(i)) badIdx.push(i);
+        }
+        if (badIdx.length > 0) {
+            this.showToast(`影片 ${badIdx.map(n => n + 1).join('、')} 的網址無效，請修正後再套用`, 'error');
+            const first = document.getElementById(`videoInput${badIdx[0]}`);
+            if (first) first.focus();
+            return;
+        }
         this.saveSettings();
         this.renderVideoGrid();
         this.updateLoadedCount();

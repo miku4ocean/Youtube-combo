@@ -514,6 +514,20 @@ body {
     box-shadow: 0 0 0 3px rgba(108, 142, 160, 0.15);
 }
 
+.video-input.invalid {
+    border-color: #b42318;
+}
+
+.video-input-error {
+    color: #b42318;
+    font-size: var(--font-size-xs);
+    line-height: 1.4;
+}
+
+.video-input-error[hidden] {
+    display: none;
+}
+
 .input-icon {
     position: absolute;
     left: var(--spacing-md);
