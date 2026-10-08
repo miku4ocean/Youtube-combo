@@ -32,14 +32,14 @@ test('完整流程：首頁→第1格輸入→套用→6格皆輸入→套用→
 
   const firstIframeSrc = await page.locator('.video-cell').first().locator('iframe').getAttribute('src');
   expect(firstIframeSrc).toBe(
-    'https://www.youtube.com/embed/dQw4w9WgXcQ?autoplay=1&mute=1&enablejsapi=1&rel=0'
+    'https://www.youtube-nocookie.com/embed/dQw4w9WgXcQ?autoplay=1&mute=1&enablejsapi=1&rel=0'
   );
 
   // 3) 回到設定面板，把剩餘 5 格也填上不同的網址格式
   const sixUrls = [
     'https://www.youtube.com/watch?v=dQw4w9WgXcQ', // 已填的第 1 格，維持不變
     'https://youtu.be/jNQXAC9IVRw',                 // 短網址
-    'https://www.youtube.com/embed/M7lc1UVf-VE',    // 嵌入網址
+    'https://www.youtube-nocookie.com/embed/M7lc1UVf-VE',    // 嵌入網址
     'https://www.youtube.com/live/5qap5aO4i9A',     // 直播網址
     'a1B_c2D-e3F',                                   // 裸 videoId
     'https://www.youtube.com/watch?v=9bZkp7q19f0&list=PLxyz', // 帶額外查詢參數
@@ -56,10 +56,10 @@ test('完整流程：首頁→第1格輸入→套用→6格皆輸入→套用→
   await expect(page.locator('.video-cell.empty')).toHaveCount(0);
   await expect(page.locator('#loadedCount')).toHaveText('6');
 
-  // 逐格驗證 iframe src 組裝格式：https://www.youtube.com/embed/{id}?autoplay=1&mute=1&enablejsapi=1&rel=0
+  // 逐格驗證 iframe src 組裝格式：https://www.youtube-nocookie.com/embed/{id}?autoplay=1&mute=1&enablejsapi=1&rel=0
   const srcs = await page.locator('.video-cell iframe').evaluateAll((els) => els.map((el) => el.getAttribute('src')));
   expect(srcs).toEqual(
-    expectedIds.map((id) => `https://www.youtube.com/embed/${id}?autoplay=1&mute=1&enablejsapi=1&rel=0`)
+    expectedIds.map((id) => `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&mute=1&enablejsapi=1&rel=0`)
   );
 
   // 4) 按分享→產出分享連結
@@ -99,7 +99,7 @@ test('完整流程：首頁→第1格輸入→套用→6格皆輸入→套用→
 
   const srcs2 = await page2.locator('.video-cell iframe').evaluateAll((els) => els.map((el) => el.getAttribute('src')));
   expect(srcs2).toEqual(
-    expectedIds.map((id) => `https://www.youtube.com/embed/${id}?autoplay=1&mute=1&enablejsapi=1&rel=0`)
+    expectedIds.map((id) => `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&mute=1&enablejsapi=1&rel=0`)
   );
 
   expect(errors, `原分頁出現未捕捉例外: ${errors.join('; ')}`).toEqual([]);

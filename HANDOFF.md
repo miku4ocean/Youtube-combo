@@ -65,3 +65,9 @@
 
 ## 主辦權
 單線／待分派
+
+## 部署（Cloudflare Pages，2026-10-08 準備）
+- 指令：`bash scripts/deploy.sh`（rsync 到 `.deploy/` 再 `wrangler pages deploy`，專案名 `youtube-combo-miku`）
+- 預定網址：https://youtube-combo-miku.pages.dev
+- `_headers` 內含 CSP（frame-src 僅允許 youtube-nocookie.com／youtube.com）、nosniff、Referrer-Policy、Permissions-Policy、X-Frame-Options。
+- 嵌入一律走 `youtube-nocookie.com`；字型改系統字型（不再連 Google Fonts）；無任何 API 金鑰。

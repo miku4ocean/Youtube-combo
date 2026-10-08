@@ -6,3 +6,4 @@ build/
 *.log
 playwright-report/
 test-results/
+.deploy/

@@ -65,7 +65,7 @@ test('iframe 元素依 videoId 正確建立，src 參數組裝正確（不觸發
 
   const src = await iframe.getAttribute('src');
   expect(src).toBe(
-    `https://www.youtube.com/embed/${videoId}?autoplay=1&mute=1&enablejsapi=1&rel=0`
+    `https://www.youtube-nocookie.com/embed/${videoId}?autoplay=1&mute=1&enablejsapi=1&rel=0`
   );
 
   // 其餘 5 格仍為 empty
@@ -84,7 +84,7 @@ test('放大播放器 iframe src 組裝正確', async ({ page }) => {
       .getAttribute('src');
   }, videoId);
 
-  expect(src).toBe(`https://www.youtube.com/embed/${videoId}?autoplay=1&enablejsapi=1`);
+  expect(src).toBe(`https://www.youtube-nocookie.com/embed/${videoId}?autoplay=1&enablejsapi=1`);
 });
 
 test('北歐銀白主題關鍵樣式元素存在（不做像素比對）', async ({ page }) => {

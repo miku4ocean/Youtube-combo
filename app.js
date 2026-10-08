@@ -76,7 +76,7 @@ class YouTubeCombo {
         if (!url) return null;
         
         const patterns = [
-            /(?:youtube\.com\/watch\?v=|youtu\.be\/|youtube\.com\/embed\/|youtube\.com\/live\/)([a-zA-Z0-9_-]{11})/,
+            /(?:youtube(?:-nocookie)?\.com\/watch\?v=|youtu\.be\/|youtube(?:-nocookie)?\.com\/embed\/|youtube(?:-nocookie)?\.com\/live\/)([a-zA-Z0-9_-]{11})/,
             /^([a-zA-Z0-9_-]{11})$/
         ];
         
@@ -89,7 +89,7 @@ class YouTubeCombo {
 
     getEmbedUrl(videoId) {
         if (!videoId) return null;
-        return `https://www.youtube.com/embed/${videoId}?autoplay=1&mute=1&enablejsapi=1&rel=0`;
+        return `https://www.youtube-nocookie.com/embed/${videoId}?autoplay=1&mute=1&enablejsapi=1&rel=0`;
     }
 
     // Video Grid
@@ -106,7 +106,7 @@ class YouTubeCombo {
             if (videoId) {
                 cell.innerHTML = `
                     <span class="video-number">${i + 1}</span>
-                    <button class="expand-btn" title="放大影片">
+                    <button type="button" class="expand-btn" title="放大影片" aria-label="放大影片 ${i + 1}">
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                             <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/>
                         </svg>
@@ -132,7 +132,16 @@ class YouTubeCombo {
                     </svg>
                     <span class="empty-text">點擊設定影片 ${i + 1}</span>
                 `;
+                cell.setAttribute('role', 'button');
+                cell.setAttribute('tabindex', '0');
+                cell.setAttribute('aria-label', `設定影片 ${i + 1}`);
                 cell.addEventListener('click', () => this.openSettings());
+                cell.addEventListener('keydown', (e) => {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault();
+                        this.openSettings();
+                    }
+                });
             }
             
             this.videoGrid.appendChild(cell);
@@ -147,7 +156,7 @@ class YouTubeCombo {
             const group = document.createElement('div');
             group.className = 'video-input-group';
             group.innerHTML = `
-                <label class="video-input-label">
+                <label class="video-input-label" for="videoInput${i}">
                     <span class="number-badge">${i + 1}</span>
                     影片 ${i + 1}
                 </label>
@@ -159,11 +168,13 @@ class YouTubeCombo {
                     <input 
                         type="text" 
                         class="video-input" 
+                        id="videoInput${i}"
                         data-index="${i}"
                         placeholder="輸入 YouTube 網址..."
-                        value="${this.videoUrls[i] || ''}"
+                        autocomplete="off"
+                        spellcheck="false"
                     >
-                    <button class="clear-input-btn" data-index="${i}" title="清空">
+                    <button type="button" class="clear-input-btn" data-index="${i}" title="清空" aria-label="清空影片 ${i + 1}">
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                             <line x1="18" y1="6" x2="6" y2="18"/>
                             <line x1="6" y1="6" x2="18" y2="18"/>
@@ -173,6 +184,8 @@ class YouTubeCombo {
             `;
             
             const input = group.querySelector('.video-input');
+            // 用 DOM 屬性賦值，避免把使用者輸入（含分享連結帶入的內容）拼進 HTML 造成屬性注入 XSS
+            input.value = this.videoUrls[i] || '';
             input.addEventListener('input', (e) => {
                 this.videoUrls[e.target.dataset.index] = e.target.value;
             });
@@ -222,7 +235,7 @@ class YouTubeCombo {
             try {
                 const urls = JSON.parse(saved);
                 if (Array.isArray(urls) && urls.length === this.videoCount) {
-                    this.videoUrls = urls;
+                    this.videoUrls = urls.map(u => (typeof u === 'string' ? u.slice(0, 300) : ''));
                 }
             } catch (e) {
                 console.error('Failed to load settings:', e);
@@ -243,7 +256,7 @@ class YouTubeCombo {
                     // 必須覆蓋掉（可能殘留自 localStorage 的）舊值，
                     // 否則收到連結的人打開後會看到自己先前設定的舊影片復活，
                     // 而不是連結實際指定的內容。
-                    this.videoUrls[i] = urls[i] || '';
+                    this.videoUrls[i] = String(urls[i] || '').slice(0, 300);
                 }
                 this.saveSettings();
             } catch (e) {
@@ -278,7 +291,7 @@ class YouTubeCombo {
     expandVideo(videoId) {
         this.expandedVideo.innerHTML = `
             <iframe 
-                src="https://www.youtube.com/embed/${videoId}?autoplay=1&enablejsapi=1"
+                src="https://www.youtube-nocookie.com/embed/${videoId}?autoplay=1&enablejsapi=1"
                 allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
                 allowfullscreen
             ></iframe>

@@ -46,7 +46,7 @@ test('分享連結結構：6 格全填時，網址含 6 個對應 videoId、順�
   const urls = [
     'https://www.youtube.com/watch?v=dQw4w9WgXcQ',
     'https://youtu.be/jNQXAC9IVRw',
-    'https://www.youtube.com/embed/M7lc1UVf-VE',
+    'https://www.youtube-nocookie.com/embed/M7lc1UVf-VE',
     'https://www.youtube.com/live/5qap5aO4i9A',
     'a1B_c2D-e3F',
     'https://www.youtube.com/watch?v=9bZkp7q19f0',
@@ -189,7 +189,7 @@ test('真 bug 回歸：分享連結刻意留空的格子，開啟時必須清空
     window.app.videoUrls = [
       'https://www.youtube.com/watch?v=dQw4w9WgXcQ',
       'https://youtu.be/jNQXAC9IVRw',
-      'https://www.youtube.com/embed/M7lc1UVf-VE',
+      'https://www.youtube-nocookie.com/embed/M7lc1UVf-VE',
       'https://www.youtube.com/live/5qap5aO4i9A',
       'a1B_c2D-e3F',
       'https://www.youtube.com/watch?v=9bZkp7q19f0',
@@ -223,7 +223,7 @@ test('真 bug 回歸：分享連結只涵蓋前 2 格時（URL 只有 2 段）�
     window.app.videoUrls = [
       'https://www.youtube.com/watch?v=dQw4w9WgXcQ',
       'https://youtu.be/jNQXAC9IVRw',
-      'https://www.youtube.com/embed/M7lc1UVf-VE',
+      'https://www.youtube-nocookie.com/embed/M7lc1UVf-VE',
       'https://www.youtube.com/live/5qap5aO4i9A',
       'a1B_c2D-e3F',
       'https://www.youtube.com/watch?v=9bZkp7q19f0',
@@ -242,7 +242,7 @@ test('真 bug 回歸：分享連結只涵蓋前 2 格時（URL 只有 2 段）�
   expect(decoded).toEqual([
     'zzzzzzzzzzz',
     'yyyyyyyyyyy',
-    'https://www.youtube.com/embed/M7lc1UVf-VE',
+    'https://www.youtube-nocookie.com/embed/M7lc1UVf-VE',
     'https://www.youtube.com/live/5qap5aO4i9A',
     'a1B_c2D-e3F',
     'https://www.youtube.com/watch?v=9bZkp7q19f0',
@@ -297,9 +297,9 @@ test('完整流程：產生分享連結→在乾淨瀏覽器分頁開啟→6 格
     (els) => els.map((el) => el.getAttribute('src'))
   );
   expect(iframeSrcs).toEqual([
-    'https://www.youtube.com/embed/dQw4w9WgXcQ?autoplay=1&mute=1&enablejsapi=1&rel=0',
-    'https://www.youtube.com/embed/jNQXAC9IVRw?autoplay=1&mute=1&enablejsapi=1&rel=0',
-    'https://www.youtube.com/embed/a1B_c2D-e3F?autoplay=1&mute=1&enablejsapi=1&rel=0',
+    'https://www.youtube-nocookie.com/embed/dQw4w9WgXcQ?autoplay=1&mute=1&enablejsapi=1&rel=0',
+    'https://www.youtube-nocookie.com/embed/jNQXAC9IVRw?autoplay=1&mute=1&enablejsapi=1&rel=0',
+    'https://www.youtube-nocookie.com/embed/a1B_c2D-e3F?autoplay=1&mute=1&enablejsapi=1&rel=0',
   ]);
 
   expect(errors).toEqual([]);

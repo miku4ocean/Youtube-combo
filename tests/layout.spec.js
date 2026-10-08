@@ -21,7 +21,7 @@ async function fillAllSix(page) {
     window.app.videoUrls = [
       'https://www.youtube.com/watch?v=dQw4w9WgXcQ',
       'https://youtu.be/jNQXAC9IVRw',
-      'https://www.youtube.com/embed/M7lc1UVf-VE',
+      'https://www.youtube-nocookie.com/embed/M7lc1UVf-VE',
       'https://www.youtube.com/live/5qap5aO4i9A',
       'a1B_c2D-e3F',
       'https://www.youtube.com/watch?v=9bZkp7q19f0',

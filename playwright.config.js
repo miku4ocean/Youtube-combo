@@ -1,7 +1,7 @@
 // @ts-check
 const { defineConfig, devices } = require('@playwright/test');
 
-const PORT = 48793; // 避開常見埠號，降低與其他無關程序衝突機率
+const PORT = 9870;
 
 module.exports = defineConfig({
   testDir: './tests',
